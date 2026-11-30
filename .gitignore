@@ -1,0 +1,5 @@
+node_modules/
+example/dist/
+example/.astro/
+*.tgz
+.env

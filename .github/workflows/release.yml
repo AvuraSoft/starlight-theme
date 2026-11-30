@@ -1,0 +1,57 @@
+# Releases the theme to npm.
+#
+# Every push to main updates a "release" pull request that bumps the version and writes the changelog from the
+# Conventional Commit messages since the last release (`fix:` → patch, `feat:` → minor, `feat!:` → major).
+# Merging that pull request tags the release and publishes it to npm here. Each docs site then picks it up
+# through Renovate, which merges the update and redeploys the site.
+#
+# Publishing uses npm trusted publishing (OIDC), so no npm token is stored in the repository.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the example site
+        run: npm run build
+
+      - name: Publish
+        run: npm publish

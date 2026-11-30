@@ -1,0 +1,9 @@
+---
+// Wraps Starlight's default <head> to add the theme fonts and preload their files.
+import { Font } from "astro:assets";
+import Default from "@astrojs/starlight/components/Head.astro";
+---
+
+<Default><slot /></Default>
+<Font cssVariable="--font-geist" preload />
+<Font cssVariable="--font-geist-mono" preload />

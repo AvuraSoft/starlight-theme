@@ -1,0 +1,518 @@
+/* The shared AvuraSoft look for Starlight. Sites can add their own CSS on top through `customCss`. */
+
+/* ---------------------------------------------------------------------------
+   Tokens
+   ------------------------------------------------------------------------ */
+
+:root {
+	--sl-font: var(--font-geist);
+	--sl-font-mono: var(--font-geist-mono);
+	--sl-content-width: 50rem;
+	--sl-line-height: 1.7;
+
+	/* Lavender accent, matching the logo (dark theme). */
+	--sl-color-accent-low: hsl(262, 30%, 20%);
+	--sl-color-accent: hsl(262, 68%, 70%);
+	--sl-color-accent-high: hsl(262, 100%, 87%);
+
+	/* Starlight's grays, shifted from cool blue to a faint violet. */
+	--sl-color-gray-1: hsl(260, 20%, 94%);
+	--sl-color-gray-2: hsl(260, 8%, 78%);
+	--sl-color-gray-3: hsl(260, 6%, 58%);
+	--sl-color-gray-4: hsl(260, 6%, 38%);
+	--sl-color-gray-5: hsl(260, 9%, 22%);
+	--sl-color-gray-6: hsl(260, 12%, 14%);
+	--sl-color-black: hsl(260, 12%, 9%);
+
+	--av-glow: hsla(262, 80%, 65%, 0.16);
+	--av-radius: 0.625rem;
+	--av-border: var(--sl-color-gray-5);
+}
+
+:root[data-theme="light"] {
+	--sl-color-accent-low: hsl(262, 75%, 94%);
+	--sl-color-accent: hsl(262, 50%, 52%);
+	--sl-color-accent-high: hsl(262, 55%, 30%);
+
+	--sl-color-white: hsl(260, 14%, 10%);
+	--sl-color-gray-1: hsl(260, 12%, 16%);
+	--sl-color-gray-2: hsl(260, 9%, 24%);
+	--sl-color-gray-3: hsl(260, 6%, 38%);
+	--sl-color-gray-4: hsl(260, 5%, 56%);
+	--sl-color-gray-5: hsl(260, 10%, 84%);
+	--sl-color-gray-6: hsl(260, 25%, 95%);
+	--sl-color-gray-7: hsl(260, 30%, 98%);
+	--sl-color-black: hsl(0, 0%, 100%);
+
+	--av-glow: hsla(262, 90%, 70%, 0.14);
+}
+
+/* ---------------------------------------------------------------------------
+   Typography
+   ------------------------------------------------------------------------ */
+
+body {
+	font-feature-settings: "ss01", "cv11";
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title {
+	letter-spacing: -0.025em;
+}
+
+.sl-markdown-content :is(h2, h3) {
+	font-weight: 600;
+}
+
+.sl-markdown-content h2 {
+	padding-top: 0.5rem;
+}
+
+.site-title {
+	font-weight: 600;
+	gap: 0.5rem;
+}
+
+.site-title img {
+	height: 1.75rem;
+	width: auto;
+}
+
+/* Links in prose: understated until hovered. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-card a, .card a)) {
+	text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color 0.15s;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	text-decoration-color: currentColor;
+}
+
+/* Inline code. */
+.sl-markdown-content :not(pre) > code {
+	padding: 0.125em 0.375em;
+	border: 1px solid var(--av-border);
+	border-radius: 0.375rem;
+	font-size: 0.875em;
+}
+
+/* ---------------------------------------------------------------------------
+   Chrome
+   ------------------------------------------------------------------------ */
+
+.header {
+	background-color: color-mix(in srgb, var(--sl-color-bg-nav) 82%, transparent);
+	backdrop-filter: blur(12px) saturate(140%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* Active sidebar link: a soft pill instead of a solid block. */
+.sidebar-content a[aria-current="page"] {
+	background-color: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+	font-weight: 600;
+}
+
+:root[data-theme="light"] .sidebar-content a[aria-current="page"] {
+	color: var(--sl-color-accent-high);
+}
+
+/* ---------------------------------------------------------------------------
+   Content components
+   ------------------------------------------------------------------------ */
+
+/* Tables: rounded, bordered, with a tinted header row. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	display: table;
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--av-border);
+	border-radius: var(--av-radius);
+	overflow: hidden;
+	font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	padding: 0.625rem 0.875rem;
+	border-bottom: 1px solid var(--av-border);
+	vertical-align: top;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+	background-color: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+	font-weight: 600;
+}
+
+.sl-markdown-content tr:last-child > td:not(:where(.not-content *)) {
+	border-bottom: none;
+}
+
+.sl-markdown-content td:first-child code {
+	white-space: nowrap;
+}
+
+/* Cards: one accent for every icon instead of a rainbow. They aren't links,
+   so they get no hover state (that's reserved for LinkCards below). */
+.card {
+	--sl-card-border: color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+	--sl-card-bg: var(--sl-color-accent-low);
+	border-color: var(--av-border);
+	border-radius: var(--av-radius);
+}
+
+.card .icon {
+	color: var(--sl-color-text-accent);
+	border-radius: 0.375rem;
+}
+
+.sl-link-card {
+	border-color: var(--av-border);
+	border-radius: var(--av-radius);
+	box-shadow: none;
+	transition:
+		border-color 0.2s,
+		background-color 0.2s;
+}
+
+.sl-link-card:hover {
+	border-color: var(--sl-color-accent);
+	background: color-mix(in srgb, var(--sl-color-accent-low) 45%, transparent);
+}
+
+.sl-link-card .icon {
+	transition: transform 0.2s;
+}
+
+.sl-link-card:hover .icon {
+	color: var(--sl-color-text-accent);
+	transform: translateX(3px);
+}
+
+/* Asides: rounded with a slimmer stripe. */
+.starlight-aside {
+	border-radius: 0 var(--av-radius) var(--av-radius) 0;
+	border-inline-start-width: 3px;
+}
+
+/* Keyboard keys. */
+kbd {
+	padding: 0.1em 0.4em;
+	border: 1px solid var(--sl-color-gray-5);
+	border-bottom-width: 2px;
+	border-radius: 0.3rem;
+	background-color: var(--sl-color-gray-6);
+	font-family: var(--__sl-font-mono);
+	font-size: 0.8em;
+}
+
+/* `av-flow`: an ordered list shown as a row of numbered pills joined by arrows. */
+.av-flow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: av-flow;
+}
+
+.av-flow li {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+}
+
+.av-flow li:not(:last-child)::after {
+	content: "→";
+	color: var(--sl-color-gray-3);
+}
+
+.av-flow li::before {
+	counter-increment: av-flow;
+	content: counter(av-flow);
+	display: grid;
+	place-items: center;
+	width: 1.375rem;
+	height: 1.375rem;
+	border-radius: 50%;
+	background-color: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   Splash page
+   ------------------------------------------------------------------------ */
+
+/* `av-steps`: an ordered list of numbered step cards, three across and stacked on small screens. */
+.av-steps {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1.5rem;
+	padding: 0;
+	list-style: none;
+	counter-reset: av-steps;
+}
+
+@media (min-width: 50rem) {
+	.av-steps {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.av-steps li {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	margin: 0;
+	padding: 1.25rem;
+	border: 1px solid var(--av-border);
+	border-radius: var(--av-radius);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--sl-color-accent-low) 55%, transparent), transparent 70%);
+	counter-increment: av-steps;
+}
+
+.av-steps li::before {
+	content: counter(av-steps, decimal-leading-zero);
+	color: var(--sl-color-text-accent);
+	font-family: var(--__sl-font-mono);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+}
+
+.av-steps strong {
+	color: var(--sl-color-white);
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+}
+
+.av-steps span {
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	line-height: 1.6;
+}
+
+.av-steps code {
+	padding: 0.1em 0.35em;
+	border: 1px solid var(--av-border);
+	border-radius: 0.3rem;
+	font-size: 0.9em;
+}
+
+[data-has-hero] .page {
+	background:
+		radial-gradient(60rem 30rem at 85% -10%, var(--av-glow), transparent 70%),
+		radial-gradient(40rem 24rem at -10% 10%, var(--av-glow), transparent 70%);
+	background-repeat: no-repeat;
+}
+
+[data-has-hero] .header {
+	background-color: transparent;
+	border-bottom-color: transparent;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.hero {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.hero h1 {
+	font-size: clamp(var(--sl-text-3xl), calc(0.25rem + 4vw), 3rem);
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
+}
+
+@media (min-width: 50rem) {
+	.hero {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	}
+}
+
+.hero h1 .accent {
+	display: inline-block;
+	text-wrap: balance;
+	background: linear-gradient(100deg, var(--sl-color-accent) 10%, var(--sl-color-accent-high) 90%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.hero .tagline code {
+	font-size: 0.9em;
+}
+
+/* A hero `image.html` sits after the copy on small screens too. */
+.hero > .hero-html {
+	order: 2;
+	width: 100%;
+	min-width: 0;
+	max-width: 26rem;
+}
+
+/* `av-window`: a code editor "window" for the hero image, with a title bar and an optional command line.
+   Inside its <pre>, color tokens with .k (keyword), .f (function), .s (string), .c (comment), .p (punctuation). */
+.av-window {
+	width: 100%;
+	border: 1px solid var(--av-border);
+	border-radius: 0.875rem;
+	background-color: color-mix(in srgb, var(--sl-color-gray-6) 85%, transparent);
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--sl-color-accent) 12%, transparent),
+		0 24px 64px -24px hsla(262, 60%, 30%, 0.45);
+	text-align: start;
+	overflow: hidden;
+}
+
+.av-window-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.625rem 0.875rem;
+	border-bottom: 1px solid var(--av-border);
+	color: var(--sl-color-gray-3);
+	font-family: var(--__sl-font-mono);
+	font-size: var(--sl-text-2xs);
+}
+
+.av-window-bar::before {
+	content: "";
+	width: 0.625rem;
+	height: 0.625rem;
+	margin-inline-end: 0.375rem;
+	border-radius: 50%;
+	background-color: var(--sl-color-gray-5);
+	box-shadow:
+		1rem 0 0 var(--sl-color-gray-5),
+		2rem 0 0 var(--sl-color-gray-5);
+}
+
+.av-window-bar span {
+	margin-inline-start: 2rem;
+}
+
+.av-window pre {
+	margin: 0;
+	padding: 1rem 1.125rem;
+	overflow-x: auto;
+	background: none;
+	border: none;
+	color: var(--sl-color-gray-2);
+	font-family: var(--__sl-font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.7;
+}
+
+.av-window .k {
+	color: hsl(330, 75%, 72%);
+}
+.av-window .f {
+	color: var(--sl-color-accent);
+}
+.av-window .s {
+	color: hsl(150, 45%, 65%);
+}
+.av-window .c {
+	color: var(--sl-color-gray-4);
+	font-style: italic;
+}
+.av-window .p {
+	color: var(--sl-color-gray-3);
+}
+
+:root[data-theme="light"] .av-window .k {
+	color: hsl(330, 65%, 45%);
+}
+:root[data-theme="light"] .av-window .s {
+	color: hsl(150, 55%, 30%);
+}
+
+.av-window-cmd {
+	display: flex;
+	gap: 0.625rem;
+	padding: 0.75rem 1.125rem;
+	border-top: 1px solid var(--av-border);
+	font-family: var(--__sl-font-mono);
+	font-size: 0.8125rem;
+	color: var(--sl-color-white);
+}
+
+.av-window-cmd::before {
+	content: "$";
+	color: var(--sl-color-accent);
+}
+
+/* `av-disclosure`: a centered badge and note, such as an AI usage disclosure. */
+.av-disclosure {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 4rem !important;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+}
+
+.av-disclosure a {
+	flex-shrink: 0;
+}
+
+.av-disclosure img {
+	display: block;
+}
+
+.av-disclosure p {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Page transitions
+   Native cross-document view transitions: no client-side router, so all of
+   Starlight's scripts keep working. Browsers without support just navigate.
+   ------------------------------------------------------------------------ */
+
+@view-transition {
+	navigation: auto;
+}
+
+/* Keep the header and sidebar visually fixed; only the content fades.
+   Selectors must match exactly one element: a duplicate view-transition-name
+   makes the browser skip the transition entirely. Starlight reuses the
+   `.header` class on an inner div and on every code-block caption, so target
+   the page frame's own <header> only. */
+.page > header.header {
+	view-transition-name: sl-header;
+}
+
+.page > .sidebar > .sidebar-pane {
+	view-transition-name: sl-sidebar;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 100ms;
+	animation-timing-function: ease-out;
+}
+
+::view-transition-group(sl-header),
+::view-transition-group(sl-sidebar) {
+	animation-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+}

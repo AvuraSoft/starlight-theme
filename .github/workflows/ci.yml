@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the example site
+        run: npm run build
+
+      # Install the packed theme into a fresh copy of the example, the way a docs site gets it from npm, so a file
+      # missing from `files` or a dependency that only resolves inside this repository fails here, not after a release.
+      - name: Build the example from the packed tarball
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          site="$RUNNER_TEMP/site"
+          cp -r example "$site"
+          sed -i 's|"../index.js"|"@avurasoft/starlight-theme"|' "$site/astro.config.mjs"
+          cd "$site"
+          npm init -y > /dev/null
+          npm pkg set type=module
+          astro=$(node -p "require('$GITHUB_WORKSPACE/package.json').devDependencies.astro")
+          starlight=$(node -p "require('$GITHUB_WORKSPACE/package.json').devDependencies['@astrojs/starlight']")
+          npm install "astro@$astro" "@astrojs/starlight@$starlight" sharp "$RUNNER_TEMP"/avurasoft-starlight-theme-*.tgz
+          npx astro build

@@ -1,0 +1,66 @@
+---
+title: Theme preview
+description: Every part of the AvuraSoft Starlight theme on one splash page.
+template: splash
+hero:
+  title: One theme.<br /><span class="accent">Every AvuraSoft site.</span>
+  tagline: The hero title, the accent gradient, an <code>av-window</code> hero image and the background glow.
+  image:
+    html: |
+      <div class="av-window" aria-label="Example code" role="img">
+        <div class="av-window-bar"><span>example.luau</span></div>
+        <pre><span class="k">local</span> <span class="f">greet</span> = <span class="k">function</span>(name)
+        <span class="c">-- a comment</span>
+        <span class="k">return</span> <span class="s">"Hello, "</span> .. name
+      <span class="k">end</span></pre>
+        <div class="av-window-cmd">lute run example</div>
+      </div>
+  actions:
+    - text: Content page
+      link: /pages/content/
+      icon: right-arrow
+    - text: Secondary action
+      link: /pages/content/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+## Cards
+
+<CardGrid>
+	<Card title="One accent" icon="document">
+		Every card icon uses the accent color.
+	</Card>
+	<Card title="No hover" icon="rocket">
+		Cards aren't links, so they have no hover state.
+	</Card>
+</CardGrid>
+
+## Steps
+
+<ol class="av-steps not-content">
+	<li>
+		<strong>First</strong>
+		<span>Each step card is numbered automatically, with <code>inline code</code>.</span>
+	</li>
+	<li>
+		<strong>Second</strong>
+		<span>Three across on wide screens, stacked on small ones.</span>
+	</li>
+	<li>
+		<strong>Third</strong>
+		<span>Use <code>&lt;ol class="av-steps not-content"&gt;</code>.</span>
+	</li>
+</ol>
+
+## Link cards
+
+<CardGrid>
+	<LinkCard title="Content page" description="Prose, tables, asides and code." href="/pages/content/" />
+	<LinkCard title="Hover me" description="The border and arrow react on hover." href="/pages/content/" />
+</CardGrid>
+
+<div class="av-disclosure">
+	<p>An `av-disclosure` block: a badge image and a short note, centered.</p>
+</div>

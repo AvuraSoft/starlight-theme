@@ -1,0 +1,44 @@
+---
+title: Content
+description: Prose, tables, asides, code and the flow list.
+---
+
+Prose links like [this one](/) stay understated until hovered. Inline `code` gets a border, and keys look like <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+
+## Flow
+
+<ol class="av-flow">
+	<li>Wally</li>
+	<li>pesde</li>
+	<li>Ember</li>
+	<li>Forest</li>
+</ol>
+
+## Table
+
+| Option       | Type     | Description                           |
+| ------------ | -------- | ------------------------------------- |
+| `disclaimer` | `string` | Small print shown under every footer. |
+| `example`    | `number` | A second row to show the borders.     |
+
+## Asides
+
+:::note
+A note aside, with the slimmer stripe.
+:::
+
+:::caution
+A caution aside.
+:::
+
+## Code
+
+```luau title="example.luau"
+local function greet(name: string): string
+	return `Hello, {name}`
+end
+```
+
+```sh
+npm install @avurasoft/starlight-theme
+```
