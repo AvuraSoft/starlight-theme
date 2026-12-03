@@ -11,7 +11,7 @@
 	--sl-line-height: 1.7;
 
 	/* Lavender accent, matching the logo (dark theme). */
-	--sl-color-accent-low: hsl(262, 30%, 20%);
+	--sl-color-accent-low: hsl(262, 32%, 15%);
 	--sl-color-accent: hsl(262, 68%, 70%);
 	--sl-color-accent-high: hsl(262, 100%, 87%);
 
@@ -20,9 +20,9 @@
 	--sl-color-gray-2: hsl(260, 8%, 78%);
 	--sl-color-gray-3: hsl(260, 6%, 58%);
 	--sl-color-gray-4: hsl(260, 6%, 38%);
-	--sl-color-gray-5: hsl(260, 9%, 22%);
-	--sl-color-gray-6: hsl(260, 12%, 14%);
-	--sl-color-black: hsl(260, 12%, 9%);
+	--sl-color-gray-5: hsl(260, 9%, 17%);
+	--sl-color-gray-6: hsl(260, 12%, 9%);
+	--sl-color-black: hsl(260, 14%, 5%);
 
 	--av-glow: hsla(262, 80%, 65%, 0.16);
 	--av-radius: 0.625rem;
@@ -30,19 +30,19 @@
 }
 
 :root[data-theme="light"] {
-	--sl-color-accent-low: hsl(262, 75%, 94%);
-	--sl-color-accent: hsl(262, 50%, 52%);
-	--sl-color-accent-high: hsl(262, 55%, 30%);
+	--sl-color-accent-low: hsl(262, 55%, 88%);
+	--sl-color-accent: hsl(262, 50%, 45%);
+	--sl-color-accent-high: hsl(262, 55%, 25%);
 
-	--sl-color-white: hsl(260, 14%, 10%);
-	--sl-color-gray-1: hsl(260, 12%, 16%);
-	--sl-color-gray-2: hsl(260, 9%, 24%);
-	--sl-color-gray-3: hsl(260, 6%, 38%);
-	--sl-color-gray-4: hsl(260, 5%, 56%);
-	--sl-color-gray-5: hsl(260, 10%, 84%);
-	--sl-color-gray-6: hsl(260, 25%, 95%);
-	--sl-color-gray-7: hsl(260, 30%, 98%);
-	--sl-color-black: hsl(0, 0%, 100%);
+	--sl-color-white: hsl(260, 16%, 6%);
+	--sl-color-gray-1: hsl(260, 12%, 12%);
+	--sl-color-gray-2: hsl(260, 9%, 20%);
+	--sl-color-gray-3: hsl(260, 6%, 32%);
+	--sl-color-gray-4: hsl(260, 5%, 46%);
+	--sl-color-gray-5: hsl(260, 10%, 78%);
+	--sl-color-gray-6: hsl(260, 16%, 88%);
+	--sl-color-gray-7: hsl(260, 18%, 92%);
+	--sl-color-black: hsl(260, 20%, 95%);
 
 	--av-glow: hsla(262, 90%, 70%, 0.14);
 }
