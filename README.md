@@ -83,6 +83,7 @@ Use these classes in MDX on any page. Add `not-content` where shown, so Starligh
 | `av-window`     | A `<div>` in the hero `image.html`                            | A code editor window with a title bar                  |
 | `av-steps`      | `<ol class="av-steps not-content">` of `<strong>` + `<span>`  | Numbered step cards, three across                      |
 | `av-flow`       | `<ol class="av-flow">`                                        | A row of numbered pills joined by arrows               |
+| `av-timeline`   | `<ol class="av-timeline not-content">` of `<a>` + `<span>`    | A vertical line of numbered, linked steps              |
 | `av-disclosure` | A `<div>` holding a linked badge image and a `<p>`            | A centered badge and note, such as an AI usage notice  |
 
 Inside an `av-window`, the structure is:
