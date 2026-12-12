@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.1.0...v1.2.0) (2026-12-12)
+
+
+### Features
+
+* av-timeline class ([dda65ec](https://github.com/AvuraSoft/starlight-theme/commit/dda65ece72ee6aef595df9a3aeec80e71a8c99ee))
+
 ## [1.1.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.0.0...v1.1.0) (2026-12-03)
 
 
