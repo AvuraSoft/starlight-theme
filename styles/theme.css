@@ -382,6 +382,19 @@ kbd {
 	border-color: var(--sl-color-accent);
 }
 
+/* Starlight's <Steps>: the same accent dots and connecting line as `av-timeline`, for steps
+   that aren't links. Starlight's own styles sit in a cascade layer, so these win. */
+.sl-steps > li::before {
+	background-color: var(--sl-color-accent-low);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
+	color: var(--sl-color-text-accent);
+}
+
+.sl-steps > li::after {
+	--guide-width: 2px;
+	background-color: var(--av-border);
+}
+
 /* ---------------------------------------------------------------------------
    Splash page
    ------------------------------------------------------------------------ */

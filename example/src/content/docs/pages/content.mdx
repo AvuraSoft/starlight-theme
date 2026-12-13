@@ -3,6 +3,8 @@ title: Content
 description: Prose, tables, asides, code and the flow list.
 ---
 
+import { Steps } from "@astrojs/starlight/components";
+
 Prose links like [this one](/) stay understated until hovered. Inline `code` gets a border, and keys look like <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
 ## Flow
@@ -30,6 +32,16 @@ Prose links like [this one](/) stay understated until hovered. Inline `code` get
 		<span>The line stops at the last dot.</span>
 	</li>
 </ol>
+
+## Steps
+
+<Steps>
+
+1. Starlight's `<Steps>`, with the same dots and line as the timeline.
+2. Steps don't need links, but can hold [one](#) inline.
+3. The line stops at the last dot.
+
+</Steps>
 
 ## Table
 
