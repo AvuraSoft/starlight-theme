@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.2.0...v1.3.0) (2026-12-13)
+
+
+### Features
+
+* sl-steps styling ([9b1d6da](https://github.com/AvuraSoft/starlight-theme/commit/9b1d6daaa6b42510b9347386c164eb5b73f0fe3b))
+
 ## [1.2.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.1.0...v1.2.0) (2026-12-12)
 
 
