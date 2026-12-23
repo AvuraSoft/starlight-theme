@@ -25,6 +25,7 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+import FeatureCard from "../../../../components/FeatureCard.astro";
 
 ## Cards
 
@@ -33,8 +34,19 @@ import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 		Every card icon uses the accent color.
 	</Card>
 	<Card title="No hover" icon="rocket">
-		Cards aren't links, so they have no hover state.
+		Plain cards aren't links, so they have no hover state.
 	</Card>
+</CardGrid>
+
+## Feature cards
+
+<CardGrid>
+	<FeatureCard title="Clickable" icon="right-arrow" href="/pages/content/">
+		The **whole card** is a link, with the same hover state as link cards.
+	</FeatureCard>
+	<FeatureCard title="Rich body" icon="pencil" href="/pages/content/#code">
+		Keeps the icon, and the body can hold `code` and other Markdown.
+	</FeatureCard>
 </CardGrid>
 
 ## Steps

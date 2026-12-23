@@ -11,7 +11,7 @@ It provides:
 - A splash page hero with an accent gradient and background glow
 - Cross-document page transitions and instant navigation (hover prefetch and Chromium prerendering)
 - An optional footer disclaimer
-- The `av-*` content classes listed below
+- A `FeatureCard` component, and the `av-*` content classes listed below
 
 ## Use it in a docs site
 
@@ -73,6 +73,23 @@ Add this `.github/renovate.json` to the project, and make sure the [Renovate Git
 
 When a new minor or patch version is released, Renovate opens a pull request, waits for the docs build to pass, then merges it. The docs workflow redeploys the site from there. A new major version opens a pull request for you to review and merge.
 
+## Components
+
+`FeatureCard` is Starlight's `Card` with a required `href`, which makes the whole card a link. Use it instead of `LinkCard` when you want an icon or Markdown in the body:
+
+```mdx
+import { CardGrid } from "@astrojs/starlight/components";
+import FeatureCard from "@avurasoft/starlight-theme/components/FeatureCard.astro";
+
+<CardGrid>
+	<FeatureCard title="Fast" icon="rocket" href="/performance/">
+		Built for **speed**.
+	</FeatureCard>
+</CardGrid>
+```
+
+`href` is used as is, so include the site's `base` if it has one. Avoid links inside the body, because the card's own link covers them.
+
 ## Content classes
 
 Use these classes in MDX on any page. Add `not-content` where shown, so Starlight's prose styles don't apply.
@@ -116,7 +133,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org): `fix:` for a pa
 
 After each push to `main`, the release workflow keeps a release pull request up to date with the next version and changelog. Merging that pull request publishes the version to npm, and Renovate then rolls it out to every docs site.
 
-Minor and patch releases go live on every site without review, so anything that could break a site belongs in a major release. That includes renaming or removing an `av-*` class or a CSS variable, removing an option, or raising the minimum Astro or Starlight version. Each site gets a major release as a pull request that waits for review.
+Minor and patch releases go live on every site without review, so anything that could break a site belongs in a major release. That includes renaming or removing a component, an `av-*` class or a CSS variable, removing an option, or raising the minimum Astro or Starlight version. Each site gets a major release as a pull request that waits for review.
 
 ## License
 

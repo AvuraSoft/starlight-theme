@@ -1,0 +1,13 @@
+---
+// Starlight's Card, but the whole card is a link. The link itself is only around the title, so screen readers don't
+// read the body as part of it. Styled in ../styles/theme.css.
+import { Card } from "@astrojs/starlight/components";
+import type { ComponentProps } from "astro/types";
+
+interface Props extends ComponentProps<typeof Card> {
+	href: string;
+}
+const { title, icon, href } = Astro.props;
+---
+
+<Card title={`<a class="av-card-link" href="${href}">${title}</a>`} icon={icon}><slot /></Card>
