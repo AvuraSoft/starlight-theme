@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.3.0...v1.4.0) (2026-12-23)
+
+
+### Features
+
+* FeatureCard component ([f35dda4](https://github.com/AvuraSoft/starlight-theme/commit/f35dda4317c34252c4288477db8f1f7a13ca6c67))
+
 ## [1.3.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.2.0...v1.3.0) (2026-12-13)
 
 
