@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.4.0...v1.5.0) (2026-12-24)
+
+
+### Features
+
+* Gabarito headings and new splash page lighting ([e479dcb](https://github.com/AvuraSoft/starlight-theme/commit/e479dcb7a8ec82b06abdfb3d12affe611108c52a))
+
 ## [1.4.0](https://github.com/AvuraSoft/starlight-theme/compare/v1.3.0...v1.4.0) (2026-12-23)
 
 
