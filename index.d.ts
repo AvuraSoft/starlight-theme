@@ -9,7 +9,7 @@ export interface AvurasoftThemeOptions {
 }
 
 /**
- * The shared AvuraSoft look for Starlight sites: colors, typography, Geist fonts, code block styling, page
+ * The shared AvuraSoft look for Starlight sites: colors, typography, Gabarito and Geist fonts, code block styling, page
  * transitions, instant navigation, and the `av-*` content classes documented in the README.
  */
 export default function avurasoftTheme(options?: AvurasoftThemeOptions): StarlightPlugin;

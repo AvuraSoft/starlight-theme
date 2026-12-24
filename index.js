@@ -23,8 +23,9 @@ const LATIN_EXT = ["U+0100-02BA", "U+02BD-02C5", "U+02C7-02CC", "U+02CE-02D7", "
  * @param {string} pkg
  * @param {string} cssVariable
  * @param {string} fallback
+ * @param {string} [weight] The font's variable weight range.
  */
-function fontsource(name, pkg, cssVariable, fallback) {
+function fontsource(name, pkg, cssVariable, fallback, weight = "100 900") {
 	/** @param {string} subset */
 	const file = (subset) => new URL(import.meta.resolve(`@fontsource-variable/${pkg}/files/${pkg}-${subset}-wght-normal.woff2`));
 	return {
@@ -34,15 +35,15 @@ function fontsource(name, pkg, cssVariable, fallback) {
 		fallbacks: [fallback],
 		options: {
 			variants: [
-				{ src: [file("latin")], weight: "100 900", style: /** @type {const} */ ("normal"), unicodeRange: LATIN },
-				{ src: [file("latin-ext")], weight: "100 900", style: /** @type {const} */ ("normal"), unicodeRange: LATIN_EXT },
+				{ src: [file("latin")], weight, style: /** @type {const} */ ("normal"), unicodeRange: LATIN },
+				{ src: [file("latin-ext")], weight, style: /** @type {const} */ ("normal"), unicodeRange: LATIN_EXT },
 			],
 		},
 	};
 }
 
 /**
- * The shared AvuraSoft look for Starlight sites: colors, typography, Geist fonts, code block styling, page
+ * The shared AvuraSoft look for Starlight sites: colors, typography, Gabarito and Geist fonts, code block styling, page
  * transitions, instant navigation, and the `av-*` content classes documented in the README.
  *
  * @param {AvurasoftThemeOptions} [options]
@@ -100,8 +101,9 @@ export default function avurasoftTheme(options = {}) {
 									clientPrerender: true,
 								},
 								// Self-hosted and preloaded (see components/Head.astro), so they are usually ready before
-								// first paint. The fallback font is metric-adjusted to Geist, so text barely shifts.
+								// first paint. The fallback fonts are metric-adjusted to match, so text barely shifts.
 								fonts: [
+									fontsource("Gabarito", "gabarito", "--font-gabarito", "sans-serif", "400 900"),
 									fontsource("Geist", "geist", "--font-geist", "sans-serif"),
 									fontsource("Geist Mono", "geist-mono", "--font-geist-mono", "monospace"),
 								],

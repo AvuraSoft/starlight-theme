@@ -5,10 +5,10 @@ The shared look for AvuraSoft documentation sites built with [Starlight](https:/
 It provides:
 
 - The lavender accent and violet-tinted grays, in dark and light mode
-- Geist and Geist Mono, self-hosted and preloaded
+- Gabarito for headings, Geist for text and Geist Mono for code, self-hosted and preloaded
 - Styling for typography, tables, cards, link cards, asides, inline code, `<kbd>` and code blocks
 - A translucent header and a soft pill for the current sidebar link
-- A splash page hero with an accent gradient and background glow
+- A splash page hero with an accent gradient, lit from the top of the page and from behind the hero image
 - Cross-document page transitions and instant navigation (hover prefetch and Chromium prerendering)
 - An optional footer disclaimer
 - A `FeatureCard` component, and the `av-*` content classes listed below
@@ -45,7 +45,7 @@ Don't set `prefetch`, `experimental.clientPrerender` or `fonts` yourself, becaus
 A site can still customize anything:
 
 - **CSS:** files in the site's `customCss` load after the theme's, so they override it.
-- **Components:** a component in the site's `components` replaces the theme's version (the theme overrides `Head` and `Footer`). To keep the fonts, a custom `Head` should render `<Font cssVariable="--font-geist" preload />` and `<Font cssVariable="--font-geist-mono" preload />`.
+- **Components:** a component in the site's `components` replaces the theme's version (the theme overrides `Head` and `Footer`). To keep the fonts, a custom `Head` should render `<Font cssVariable="--font-gabarito" preload />`, `<Font cssVariable="--font-geist" preload />` and `<Font cssVariable="--font-geist-mono" preload />`. Without the Gabarito one, headings use Geist.
 - **Code blocks:** `expressiveCode.styleOverrides` are applied on top of the theme's.
 
 ### Automatic updates
@@ -116,7 +116,7 @@ Inside an `av-window`, the structure is:
 
 Highlight tokens with `k` (keyword), `f` (function), `s` (string), `c` (comment) and `p` (punctuation). The `av-window-cmd` line is optional.
 
-The theme also defines `--av-radius`, `--av-border` and `--av-glow`, which a site's own CSS can use to match the theme.
+The theme also defines `--av-font-heading`, `--av-radius`, `--av-border` and `--av-glow`, which a site's own CSS can use to match the theme.
 
 ## Develop
 

@@ -7,6 +7,8 @@
 :root {
 	--sl-font: var(--font-geist);
 	--sl-font-mono: var(--font-geist-mono);
+	/* Falls back to Geist on sites whose own `Head` doesn't load Gabarito. */
+	--av-font-heading: var(--font-gabarito, var(--font-geist));
 	--sl-content-width: 50rem;
 	--sl-line-height: 1.7;
 
@@ -61,8 +63,14 @@ h1,
 h2,
 h3,
 h4,
-.site-title {
-	letter-spacing: -0.025em;
+h5,
+h6,
+.site-title,
+.card > .title,
+.sl-link-card .title,
+.av-steps strong {
+	font-family: var(--av-font-heading);
+	letter-spacing: -0.01em;
 }
 
 .sl-markdown-content :is(h2, h3) {
@@ -478,11 +486,21 @@ kbd {
 	font-size: 0.9em;
 }
 
+/* Two lights, both tied to the layout: one centered at the top of the page, and one behind the
+   hero image (below). The extra color stop eases the falloff so neither has a visible edge. */
 [data-has-hero] .page {
-	background:
-		radial-gradient(60rem 30rem at 85% -10%, var(--av-glow), transparent 70%),
-		radial-gradient(40rem 24rem at -10% 10%, var(--av-glow), transparent 70%);
-	background-repeat: no-repeat;
+	background: radial-gradient(
+			56rem 24rem at 50% 0,
+			var(--av-glow),
+			color-mix(in srgb, var(--av-glow) 35%, transparent) 50%,
+			transparent
+		)
+		no-repeat;
+}
+
+/* The light behind the hero image may reach past the content, but must not cause sideways scrolling. */
+[data-has-hero] .main-frame {
+	overflow-x: clip;
 }
 
 [data-has-hero] .header {
@@ -493,19 +511,46 @@ kbd {
 }
 
 .hero {
+	position: relative;
+	isolation: isolate;
 	grid-template-columns: minmax(0, 1fr);
+}
+
+/* Placed in the image's grid cell, so it stays centered on the image at every width. */
+.hero:has(> :is(img, .hero-html))::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	grid-area: 1 / 1 / 2 / 2;
+	inset: -5rem -3rem;
+	background: radial-gradient(
+		closest-side,
+		color-mix(in srgb, var(--sl-color-accent) 26%, transparent),
+		color-mix(in srgb, var(--sl-color-accent) 9%, transparent) 55%,
+		transparent
+	);
+	pointer-events: none;
+}
+
+/* On small screens a hero `image.html` is in the second row, after the copy. */
+.hero:has(> .hero-html)::before {
+	grid-row: 2 / 3;
 }
 
 .hero h1 {
 	font-size: clamp(var(--sl-text-3xl), calc(0.25rem + 4vw), 3rem);
 	font-weight: 700;
-	letter-spacing: -0.04em;
 	text-wrap: balance;
 }
 
 @media (min-width: 50rem) {
 	.hero {
 		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	}
+
+	.hero:has(> :is(img, .hero-html))::before {
+		grid-area: 1 / 2 / 2 / 3;
+		inset: -7rem;
 	}
 }
 
@@ -539,7 +584,7 @@ kbd {
 	background-color: color-mix(in srgb, var(--sl-color-gray-6) 85%, transparent);
 	box-shadow:
 		0 0 0 1px color-mix(in srgb, var(--sl-color-accent) 12%, transparent),
-		0 24px 64px -24px hsla(262, 60%, 30%, 0.45);
+		0 24px 48px -24px hsla(260, 30%, 5%, 0.45);
 	text-align: start;
 	overflow: hidden;
 }
